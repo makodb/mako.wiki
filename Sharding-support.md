@@ -1,0 +1,1 @@
+For current implementation, we hardcode number of shards in the beginning.
