@@ -4,7 +4,7 @@
 
 ---
 
-### Redis-Compatible Client @jiyang wu 
+### Redis-Compatible Client @jiyang 
 
 We aim to provide a Redis-compatible API so that users can easily adopt MakoDB without modifying existing codebases.
 
@@ -17,7 +17,7 @@ Basic Redis client integration works — we can issue simple `GET` and `PUT` ope
 
 ---
 
-### Refactor Mako
+### Refactor Mako @weihai @shuai
 
 **Progress:**  
 - [x] Compile Mako as a standalone third-party library (`libmako`), similar to RocksDB.  
@@ -30,19 +30,19 @@ Basic Redis client integration works — we can issue simple `GET` and `PUT` ope
 
 ---
 
-### Dynamic Sharding @Santa
+### Dynamic Sharding @santa
 
 We want users to define custom sharding strategies for their databases.
 
 **Status:**  
 Currently, sharding is static; both the number of shards and the key-to-shard mapping (via a hardcoded hash function) must be configured at startup.
 
-**Next Steps:**  
+**Next Steps:**
 1. Allow users to specify sharding policies dynamically
 
 ---
 
-### Persistent Storage
+### Persistent Storage @weihai
 
 We aim to persist data to disk so Mako can handle datasets larger than main memory.
 
@@ -56,9 +56,8 @@ All in-memory data are backed up to RocksDB on disk. A watermark mechanism contr
 
 ---
 
-### Replication Layer (Raft)
+### Replication Layer (Raft) @Krish
 
 Mako’s current Paxos implementation is outdated. Our **Janus** framework already supports modern Paxos and Raft implementations with richer features.
 
-**Status:**  
-🔄 *In Progress:* Krish is integrating the latest Janus replication framework into Mako.
+*In Progress:* Krish is integrating the latest Janus replication framework into Mako.
