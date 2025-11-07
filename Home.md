@@ -20,10 +20,11 @@ Basic Redis client integration works — we can issue simple `GET` and `PUT` ope
 ### Refactor Mako @weihai @shuai
 
 **Progress:**  
-- [x] Compile Mako as a standalone third-party library (`libmako`), similar to RocksDB.  
+- [x] Compile Mako as a standalone third-party library (`libmako`), similar to RocksDB.
 - [x] Add a socket-based transport layer to the eRPC (DPDK) framework, removing the dependency on DPDK/RDMA for users.  
 
 **Next Steps:**  
+- [ ] *In Progress:* Make interfaces easy to use for users
 - [ ] Improve robustness and long-term stability (no crashes or memory leaks) 
 - [ ] Add comprehensive test coverage
 - [ ] Replace the eRPC layer with the our **rrr** framework.
@@ -42,12 +43,14 @@ Currently, sharding is static; both the number of shards and the key-to-shard ma
 
 ---
 
-### Persistent Storage @weihai
+### Persistent Storage @weihai @zeyu
 
 We aim to persist data to disk so Mako can handle datasets larger than main memory.
 
 **Status:**  
 All in-memory data are backed up to RocksDB on disk. A watermark mechanism controls visibility for clients. However, all active data still reside in memory.
+
+*In Progress:* Zeyu is working on persist Raft's in-memory data into disk, and can guarantee avaialbility after crash
 
 **Next Steps:**  
 1. Stress-test large-scale persistence to fully utilize disk bandwidth.  
