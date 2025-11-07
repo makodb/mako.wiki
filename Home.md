@@ -30,15 +30,15 @@ Basic Redis client integration works — we can issue simple `GET` and `PUT` ope
 
 ---
 
-### Dynamic Sharding
+### Dynamic Sharding @Santa
 
 We want users to define custom sharding strategies for their databases.
 
 **Status:**  
-Currently, sharding is static—both the number of shards and the key-to-shard mapping (via a hardcoded hash function) must be configured at startup.
+Currently, sharding is static; both the number of shards and the key-to-shard mapping (via a hardcoded hash function) must be configured at startup.
 
 **Next Steps:**  
-1. Allow users to specify sharding policies dynamically.
+1. Allow users to specify sharding policies dynamically
 
 ---
 
