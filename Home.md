@@ -4,12 +4,12 @@
 
 ---
 
-### Redis-Compatible Client
+### Redis-Compatible Client @jiyang wu 
 
 We aim to provide a Redis-compatible API so that users can easily adopt MakoDB without modifying existing codebases.
 
 **Status:**  
-✅ Basic Redis client integration works — we can issue simple `GET` and `PUT` operations to MakoDB.
+Basic Redis client integration works — we can issue simple `GET` and `PUT` operations to MakoDB.
 
 **Next Steps:**  
 1. Evaluate the throughput of basic `PUT`/`GET` operations (non-transactional) to establish performance baselines.  
@@ -24,9 +24,9 @@ We aim to provide a Redis-compatible API so that users can easily adopt MakoDB w
 - [x] Add a socket-based transport layer to the eRPC (DPDK) framework, removing the dependency on DPDK/RDMA for users.  
 
 **Next Steps:**  
-- [ ] Improve robustness and long-term stability (no crashes or memory leaks).  
-- [ ] Add comprehensive test coverage.  
-- [ ] Replace the eRPC (DPDK) layer with the newer **rrr** framework.
+- [ ] Improve robustness and long-term stability (no crashes or memory leaks) 
+- [ ] Add comprehensive test coverage
+- [ ] Replace the eRPC layer with the our **rrr** framework.
 
 ---
 
