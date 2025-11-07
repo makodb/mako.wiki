@@ -1,47 +1,64 @@
 ## Goal
 
-Make mako practical, and others can use it
+**Make Mako practical and usable by others.**
 
-### Add Redis client
+---
 
-We want to provide a Redis compatible API to users, so many users can use MakoDb easily, without changing their codebases. 
+### Redis-Compatible Client
 
-**Status**: We can use Redis client to issue a simple GET/PUT to MakoDb
+We aim to provide a Redis-compatible API so that users can easily adopt MakoDB without modifying existing codebases.
 
-**TODO**: 
-1. Work on (Evaluate the throughput of simple PUT/GET (not transactions) to get some baselines
-2. Integrate in into Mako with transactions, and more operations supports.
+**Status:**  
+✅ Basic Redis client integration works — we can issue simple `GET` and `PUT` operations to MakoDB.
+
+**Next Steps:**  
+1. Evaluate the throughput of basic `PUT`/`GET` operations (non-transactional) to establish performance baselines.  
+2. Integrate the Redis interface with Mako’s transaction layer and expand operation support.
+
+---
 
 ### Refactor Mako
-[x] Compile Mako as a third-party library `libmako` as rocksdb
-[x] Add a socket transport layer in erpc (DPDK) framework, so that users don't need to rely on DPDK or RDMA
-[ ] Make it robust and run for a long time: no crash, no memory leak
-[ ] Add more test cases
-[ ] Replace erpc (DPDK) with rrr framework
 
-### Dynamic sharding
+**Progress:**  
+- [x] Compile Mako as a standalone third-party library (`libmako`), similar to RocksDB.  
+- [x] Add a socket-based transport layer to the eRPC (DPDK) framework, removing the dependency on DPDK/RDMA for users.  
 
-We want to user to specify how to shard database.
+**Next Steps:**  
+- [ ] Improve robustness and long-term stability (no crashes or memory leaks).  
+- [ ] Add comprehensive test coverage.  
+- [ ] Replace the eRPC (DPDK) layer with the newer **rrr** framework.
 
-**Status**: Currently, we have to specify number of shards and how to shard keys (hardcoded hash function) in the beginning.
+---
 
-**TODO**:
-1. let users to specify sharding policy
+### Dynamic Sharding
 
+We want users to define custom sharding strategies for their databases.
 
-### Perist data into disk
-We want to persist data into disk, and consider main memory cannot hold all dataset
+**Status:**  
+Currently, sharding is static—both the number of shards and the key-to-shard mapping (via a hardcoded hash function) must be configured at startup.
 
-**Status**: All in-memory are persisted into rocksdb in disk and use the watermark to control client visibility; but all data are still in memory.
+**Next Steps:**  
+1. Allow users to specify sharding policies dynamically.
 
-**TODO**:
-1. test on more large disk perist to saturate the disk bandwidth
-2. design how to only read from both disk and in-memory
-3. we should support reload entire database from disk
+---
 
+### Persistent Storage
 
-### Replication layer uses Raft
+We aim to persist data to disk so Mako can handle datasets larger than main memory.
 
-We have janus framework that supports Paxos and Raft, and evolves a lot; while Mako's paxos implementation are very old.
+**Status:**  
+All in-memory data are backed up to RocksDB on disk. A watermark mechanism controls visibility for clients. However, all active data still reside in memory.
 
-**Working**: Krish is working on merging our latest Janus framework into Mako
+**Next Steps:**  
+1. Stress-test large-scale persistence to fully utilize disk bandwidth.  
+2. Design hybrid access paths that serve reads from both disk and memory.  
+3. Support full database reload from disk.
+
+---
+
+### Replication Layer (Raft)
+
+Mako’s current Paxos implementation is outdated. Our **Janus** framework already supports modern Paxos and Raft implementations with richer features.
+
+**Status:**  
+🔄 *In Progress:* Krish is integrating the latest Janus replication framework into Mako.
