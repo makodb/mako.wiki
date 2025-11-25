@@ -1,4 +1,4 @@
-## Platform: 
+## Platform
   - qemu over x86
   - macbook pro M3
   - limit: 16GB RAM, 8 CPUs
