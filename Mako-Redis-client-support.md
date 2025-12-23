@@ -2,9 +2,18 @@
 1. redis-cli >= 7.0.x (supports resp3)
 
 # How to start Mako application
-1. under mako/, build the entire project with ```make -j$(nproc)```
-2. execute ```./build/makoCon``` (main entry in c++)
-3. testing: ```redis-cli -p 127.0.0.1 -h 6380```
+```bash
+# under mako main project
+
+make -j$(nproc)
+
+# Main entrance in C++
+./build/makoCon
+
+# Testing connection
+redis-cli -p 127.0.0.1 -h 6380
+```
+
 
 # Running benchmark
 - [ ] clients close inappropriately
