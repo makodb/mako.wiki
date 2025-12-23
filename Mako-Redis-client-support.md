@@ -10,14 +10,23 @@
 ```bash
 cd mako/third-party/makocon/benchmark
 
+PORT=6380
+tol_requests=20000000 # Total number of requests (default 100000)
+clients=128 # Number of parallel connections (default 50)
+pipenum=20000 # Pipeline <numreq> requests. Default 1 (no pipeline).
+
+# -d: Data size of SET/GET value in bytes (default 3)
+# -r <keyspacelen>: Use random keys for SET/GET/INCR
+
+
 # pre-load keys
-redis-benchmark -h 127.0.0.1 -p 6380 -t set -n 20000000 -c 128 -P 20000 -d 8 -r 20000000
+redis-benchmark -h 127.0.0.1 -p $PORT -t set -n $tol_requests -c $clients -P $pipenum -d 8 -r 20000000
 
 # get
-redis-benchmark -h 127.0.0.1 -p 6380 -t get -n 20000000 -c 128 -P 20000 -d 8 -r 20000000
+redis-benchmark -h 127.0.0.1 -p $PORT -t get -n $tol_requests -c $clients -P $pipenum -d 8 -r 20000000
 
 # put
-redis-benchmark -h 127.0.0.1 -p 6380 -t set -n 20000000 -c 128 -P 20000 -d 8 -r 20000000
+redis-benchmark -h 127.0.0.1 -p $PORT -t set -n $tol_requests -c $clients -P $pipenum -d 8 -r 20000000
 ```
 
 
