@@ -14,6 +14,28 @@ make -j$(nproc)
 redis-cli -p 127.0.0.1 -h 6380
 ```
 
+# Current implementation
+```
+--> ./examples/makoCon.cc
+
+--> ./rust-lib/src/lib.rs
+
+ 
+  Main (C++) --|
+               |
+             rust_init
+               |
+               |----------------->  Multiple threads on port 6380 with tokio (Rust)
+                                                  |
+                                                  |
+                                  Each thread receives requests, and call C++
+                                                  |
+                                                  | 
+ execute_request <---cpp_execute_request_sync-----|
+
+```
+The tokio worker threads are supposed to initize thread context, but no. Do all transactions commit?
+
 
 # Running benchmark
 - [ ] clients close inappropriately
