@@ -18,7 +18,7 @@ redis-cli -p 127.0.0.1 -h 6380
 # Running benchmark
 - [ ] clients close inappropriately
 - [ ] `--threads n`: enable multi-threads
-- [ ] multi-threads in Mako?
+- [ ] multi-threads in Mako? No multiple threads in the code at least, the question is why the reported throughputs scale up?
 
 ```bash
 cd mako/third-party/makocon/benchmark
