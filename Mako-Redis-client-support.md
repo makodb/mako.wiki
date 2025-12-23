@@ -4,12 +4,22 @@
 # How to run
 1. under mako/, build the entire project with ```make```
 2. execute ```./build/makoCon```
-3. connect it via ```redis-cli -p <port> -h <host>``` or a benchmark
+3. connect it via ```redis-cli -p <port> -h <host>``` for testing
 
 # Running benchmark
-1. under mako/third-party/makocon/benchmark
-2. execute ```redis-bench.sh``` or ```redis-bench-pipeline.sh```, following prompt hints (bash redis-bench-pipeline.sh 6380 -p)
-3. examine the result
+```bash
+cd mako/third-party/makocon/benchmark
+
+# pre-load keys
+redis-benchmark -h 127.0.0.1 -p 6380 -t set -n 20000000 -c 128 -P 20000 -d 8 -r 20000000
+
+# get
+redis-benchmark -h 127.0.0.1 -p 6380 -t get -n 20000000 -c 128 -P 20000 -d 8 -r 20000000
+
+# put
+redis-benchmark -h 127.0.0.1 -p 6380 -t set -n 20000000 -c 128 -P 20000 -d 8 -r 20000000
+```
+
 
 ## 1 thread 
 
