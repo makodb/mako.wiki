@@ -2,13 +2,14 @@
 1. redis-cli >= 7.0.x (supports resp3)
 
 # How to run
-1. under mako/, build the entire project with ```make```
+1. under mako/, build the entire project with ```make -j$(nproc)```
 2. execute ```./build/makoCon```
-3. connect it via ```redis-cli -p <port> -h <host>``` for testing
+3. testing: ```redis-cli -p <port> -h <host>```
 
 # Running benchmark
 - [ ] clients close inappropriately
 - [ ] `--threads n`: enable multi-threads
+- [ ] multi-threads in Mako?
 
 ```bash
 cd mako/third-party/makocon/benchmark
