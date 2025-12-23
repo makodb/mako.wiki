@@ -7,8 +7,8 @@
 3. connect it via ```redis-cli -p <port> -h <host>``` for testing
 
 # Running benchmark
-[ ] clients close inappropriately
-[ ] `--threads n`: enable multi-threads
+- [ ] clients close inappropriately
+- [ ] `--threads n`: enable multi-threads
 
 ```bash
 cd mako/third-party/makocon/benchmark
