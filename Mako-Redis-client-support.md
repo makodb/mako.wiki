@@ -1,3 +1,6 @@
+# Requirements
+1. redis-cli >= 7.0.x (supports resp3)
+
 # How to run
 1. under mako/, build the entire project with ```make```
 2. execute ```./build/makoCon```
