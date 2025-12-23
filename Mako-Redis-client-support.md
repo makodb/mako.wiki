@@ -1,5 +1,6 @@
 ## use FFI to call c++'s code in rust
 
+## How to run
 
 ## 1 thread 
 
