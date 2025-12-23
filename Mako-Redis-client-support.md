@@ -17,6 +17,7 @@ pipenum=20000 # Pipeline <numreq> requests. Default 1 (no pipeline).
 
 # -d: Data size of SET/GET value in bytes (default 3)
 # -r <keyspacelen>: Use random keys for SET/GET/INCR
+# -t <tests>: Only run the comma separated list of tests.
 
 
 # pre-load keys
