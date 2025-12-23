@@ -40,7 +40,7 @@ The tokio worker threads are supposed to initize thread context, but no. Do all 
 # Running benchmark
 - [ ] clients close inappropriately
 - [ ] `--threads n`: enable multi-threads
-- [ ] multi-threads in Mako? No multiple threads in the code at least, the question is why the reported throughputs scale up?
+- [ ] multi-threads in Mako? 
 
 ```bash
 cd mako/third-party/makocon/benchmark
