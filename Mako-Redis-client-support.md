@@ -8,7 +8,7 @@
 
 # Running benchmark
 1. under mako/third-party/makocon/benchmark
-2. execute ```redis-bench.sh``` or ```redis-bench-pipeline.sh```, following prompt hints
+2. execute ```redis-bench.sh``` or ```redis-bench-pipeline.sh```, following prompt hints (bash redis-bench-pipeline.sh 6380 -p)
 3. examine the result
 
 ## 1 thread 
