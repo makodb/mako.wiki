@@ -1,6 +1,4 @@
-## use FFI to call c++'s code in rust
-
-## How to run
+# How to run
 1. under mako/, build the entire project with ```make```
 2. execute ```./build/makoCon```
 3. connect it via ```redis-cli -p <port> -h <host>``` or a benchmark
