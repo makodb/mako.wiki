@@ -34,7 +34,7 @@ redis-cli -p 127.0.0.1 -h 6380
  execute_request <---cpp_execute_request_sync-----|
 
 ```
-The tokio worker threads are supposed to initize thread context, but no. Do all transactions commit?
+The tokio worker threads are supposed to initize thread context, but no. It looks like they really commit transactions.
 
 
 # Running benchmark
