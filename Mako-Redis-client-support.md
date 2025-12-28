@@ -1,5 +1,7 @@
 # Requirements
 1. redis-cli >= 7.0.x (supports resp3)
+2. https://github.com/Jiyang-Wu/MakoCon, branch: master
+3. https://github.com/makodb/mako, branch: mako-dev
 
 # How to start Mako application
 ```bash
