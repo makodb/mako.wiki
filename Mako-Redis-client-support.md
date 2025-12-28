@@ -49,7 +49,7 @@ The tokio worker threads are supposed to initize thread context, but no `scoped_
 PORT=6380
 tol_requests=20000000 # Total number of requests (default 100000)
 clients=128 # Number of parallel connections (default 50)
-pipenum=20000 # Pipeline <numreq> requests. Default 1 (no pipeline).
+pipenum=10000 # Pipeline <numreq> requests. Default 1 (no pipeline). If pipenum is 20000, it would throw an error: `Client handling error: Connection reset by peer (os error 104)`
 
 # -d: Data size of SET/GET value in bytes (default 3)
 # -r <keyspacelen>: Use random keys for SET/GET/INCR
