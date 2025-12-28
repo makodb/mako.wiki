@@ -62,9 +62,6 @@ redis-benchmark -h 127.0.0.1 -p $PORT -t set -n $tol_requests -c $clients -P $pi
 
 # get
 redis-benchmark -h 127.0.0.1 -p $PORT -t get -n $tol_requests -c $clients -P $pipenum -d 8 -r 20000000
-
-# put
-redis-benchmark -h 127.0.0.1 -p $PORT -t set -n $tol_requests -c $clients -P $pipenum -d 8 -r 20000000
 ```
 
 
