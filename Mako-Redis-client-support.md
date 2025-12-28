@@ -46,8 +46,6 @@ The tokio worker threads are supposed to initize thread context, but no `scoped_
 - [ ] we probably still need to use autocxx for future maintenance
 
 ```bash
-cd mako/third-party/makocon/benchmark
-
 PORT=6380
 tol_requests=20000000 # Total number of requests (default 100000)
 clients=128 # Number of parallel connections (default 50)
