@@ -13,7 +13,7 @@ make -j$(nproc)
 ./build/makoCon
 
 # Testing connection
-redis-cli -p 127.0.0.1 -h 6380
+redis-cli -h 127.0.0.1 -p 6380
 ```
 
 # Current implementation
