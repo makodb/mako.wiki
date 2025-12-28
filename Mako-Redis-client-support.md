@@ -57,7 +57,7 @@ pipenum=2000 # Pipeline <numreq> requests. Default 1 (no pipeline).
 # -t <tests>: Only run the comma separated list of tests.
 
 
-# pre-load keys
+# put
 redis-benchmark -h 127.0.0.1 -p $PORT -t set -n $tol_requests -c $clients -P $pipenum -d 8 -r 20000000
 
 # get
