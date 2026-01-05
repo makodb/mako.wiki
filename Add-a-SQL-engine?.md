@@ -3,11 +3,11 @@ Mako is a replicated and multi-shard K-V store, with Get/Put/Delete interfaces i
 ### Add a SQL layer (Serverless)
 The purposes of this layer are:
 - Accept SQL queries
-- Parse, optimize, and execute queries
+- Parse to AST, optimize into plans, and execute queries
 - Coordinate distributed transactions
 - **Route tasks to appropriate shards**
 
-Luckily, there are several open-sourced SQL parsers we can use.
+Luckily, there are several open-sourced SQL parsers we can use. 
 
 ### Add a metadata service
 - Store schema metadata (tables, columns, indexes)
@@ -17,12 +17,16 @@ Luckily, there are several open-sourced SQL parsers we can use.
 
 Probably use etcd or zookeeper
 
-### Implement Executors
+### Implement Executors (Core parts)
 - Aggratation 
 - IndexScan
 - TableScan
 - Section
 - TopN
+
+The strategy is to use pull-base solution,
+- SQL layer fetches data from K-V store
+- Performs joins, aggregations, filtering in SQL layer
 
 ## Orchestrate the K-V store format
 We can use Mako to store data and index. 
