@@ -25,4 +25,34 @@ Probably use etcd or zookeeper
 - TopN
 
 ## Orchestrate the K-V store format
-We can use Mako to store data and index. For data, format can be similar to `t{tableID}_r{rowID}`; for index, format can be similar to `t{tableID}_i{indexID}_{encode(column-1)}_{encode(column-2)}`
+We can use Mako to store data and index. 
+
+Encode each SQL table row as a K-V pair:
+
+```
+Key Format:
+  t{TableID}_r{RowID}
+  
+Value Format:
+  [col1_value, col2_value, col3_value, ...]
+  
+Example:
+  Key:   t100_r42
+  Value: "\x01\x00\x05Alice\x02\x00\x04\x00\x00\x00\x1E"
+         (user_id=1, name="Alice", age=30, encoded)
+```
+
+Encode secondary index,
+```
+Unique Index:
+  Key:   t{TableID}_i{IndexID}_{IndexedColumnValue}
+  Value: {RowID}
+  
+Non-Unique Index:
+  Key:   t{TableID}_i{IndexID}_{IndexedColumnValue}_{RowID}
+  Value: NULL or empty (key existence is sufficient)
+
+Example (index on "name"):
+  Key:   t100_i1_Alice_42
+  Value: (empty)
+```
