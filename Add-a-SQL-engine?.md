@@ -1,0 +1,1 @@
+Mako is a replicated and multi-shard K-V store, with Get/Put/Delete interfaces in transactions. Is it possible to add a SQL engine on top of it?
